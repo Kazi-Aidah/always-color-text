@@ -11105,7 +11105,10 @@ class AlwaysColorText extends Plugin {
       };
 
       // NON-ROMAN CHARACTERS - SIMPLE HANDLING
-      if (this.containsNonRomanCharacters(pattern)) {
+      // Only for literal patterns: a regex such as "(额外)?治疗" does not have to
+      // appear verbatim in the text, so requiring text.includes(pattern) would
+      // reject real matches (#60). Regex patterns fall through to the checks below.
+      if (!isRegex && this.containsNonRomanCharacters(pattern)) {
         if (caseSensitive) {
           return withBloom(
             (text) => typeof text === "string" && text.includes(pattern),
